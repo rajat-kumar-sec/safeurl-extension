@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root{
+    --bg:#060a0d; --panel:#0b1216; --line:#1c2a31;
+    --green:#39ff9e; --cyan:#22d3ee; --amber:#f5c518; --red:#ff3355;
+    --text:#d7e6df; --dim:#7d9088;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:340px;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:13px}
+  .head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0a0f13}
+  .head .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .head h1{font-size:13px;font-weight:600;letter-spacing:.06em}
+  .head .v{margin-left:auto;color:var(--dim);font-size:11px;font-family:Consolas,monospace}
+  .body{padding:14px}
+  .url-box{width:100%;padding:9px 11px;background:#0b1216;border:1px solid var(--line);border-radius:4px;color:var(--text);font-family:Consolas,monospace;font-size:12px;outline:none}
+  .url-box:focus{border-color:var(--green)}
+  .row{display:flex;gap:8px;margin-top:10px}
+  .btn{flex:1;padding:9px 0;border:1px solid var(--line);background:#0f171c;color:var(--text);font-weight:600;border-radius:4px;cursor:pointer;transition:all .18s}
+  .btn:hover{border-color:var(--green)}
+  .btn.primary{background:rgba(57,255,158,.1);color:var(--green);border-color:rgba(57,255,158,.4)}
+  .btn.primary:hover{background:rgba(57,255,158,.2)}
+  .result{margin-top:14px;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:none}
+  .result.show{display:block}
+  .result .verdict{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+  .result .verdict i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .safe .verdict{color:var(--green)} .safe .verdict i{background:var(--green);box-shadow:0 0 12px var(--green)}
+  .suspicious .verdict{color:var(--amber)} .suspicious .verdict i{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+  .dangerous .verdict{color:var(--red)} .dangerous .verdict i{background:var(--red);box-shadow:0 0 12px var(--red)}
+  .dangerous{border-color:rgba(255,51,85,.5)}
+  .result .score{padding:10px 14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim)}
+  .bar{flex:1;height:5px;background:#141d22;border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;transition:width .3s}
+  .result .reasons{padding:10px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);font-family:Consolas,monospace;line-height:1.7}
+  .keys{color:var(--cyan)}
+  .foot{padding:10px 14px;border-top:1px solid var(--line);font-size:10px;color:var(--dim);display:flex;justify-content:space-between;font-family:Consolas,monospace}
+  .foot a{color:var(--green);text-decoration:none}
+  .loading{text-align:center;color:var(--dim);font-family:Consolas,monospace;font-size:12px;padding-top:14px;display:none}
+</style>
+</head>
+<body>
+  <div class="head">
+    <span class="dot"></span>
+    <h1>SafeURL</h1>
+    <span class="v">v1.0.0</span>
+  </div>
+  <div class="body">
+    <input id="url" class="url-box" type="text" placeholder="https://example.com" spellcheck="false" />
+    <div class="row">
+      <button id="check" class="btn primary">Analyze</button>
+      <button id="active" class="btn">Active Page</button>
+    </div>
+    <div id="loading" class="loading">$ scanning URL…</div>
+    <div id="result" class="result">
+      <div class="verdict"><i></i><span id="verdict-text"></span></div>
+      <div class="score"><span>risk</span><div class="bar"><i id="score-bar"></i></div><span id="score-num">0</span></div>
+      <div class="reasons" id="reasons"></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>heuristics + GSB API</span>
+    <a href="#" id="opts">settings</a>
+  </div>
+<script src="popup.js"></script>
+</body>
+</html>

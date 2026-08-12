@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Python (if cli version added later)
+__pycache__/
+*.pyc
+venv/
+.env

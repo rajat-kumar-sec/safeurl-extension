@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SafeURL - Phishing URL Detector",
+  "version": "1.0.0",
+  "description": "Real-time phishing URL detection using the Google Safe Browsing API plus offline heuristics. Flags malicious links before you click.",
+  "author": "Rajat Kumar",
+  "permissions": ["tabs", "storage", "notifications"],
+  "host_permissions": [
+    "https://safebrowsing.googleapis.com/*",
+    "https://www.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "SafeURL — check this URL"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
